@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+paramiko
+jinja2
+python-multipart

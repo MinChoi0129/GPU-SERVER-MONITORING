@@ -1,0 +1,171 @@
+:root {
+    --bg-color: #f2f4f6; 
+    --card-bg-color: #ffffff;
+    --border-color: #e5e8eb;
+    
+    --text-color: #191f28;     
+    --text-sub: #4e5968;       
+    --text-desc: #8b95a1;      
+
+    --primary-color: #3182f6;  
+    --secondary-color: #4588ed; 
+    --accent-color: #e5e8eb;   
+
+    /* 상태 컬러 */
+    --temp-color-cool: #3182f6; 
+    --temp-color-warm: #ffad13; 
+    --temp-color-hot: #f04452; 
+
+    --online-color: #2ecc71; 
+    --offline-color: #f04452;
+    --error-color: #ffad13;
+
+    /* 💡 스토리지 전용 파스텔 톤 컬러 (연한 초록, 연한 노랑) */
+    --disk-safe: #a1e5b5;      /* 쨍한 초록색 대신 연한 파스텔 그린 */
+    --disk-warning: #fce28b;   /* 연한 파스텔 옐로우/오렌지 */
+
+    --warning-border-color: rgba(240, 68, 82, 0.4);
+    --warning-shadow-color: rgba(240, 68, 82, 0.15);
+    
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--text-color);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+    font-weight: 800;
+}
+
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.server-card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 20px; 
+    padding: 20px;
+    box-shadow: var(--shadow); 
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.server-card:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+    border-color: #d1d6db;
+}
+
+.server-card.warning { 
+    border-color: var(--warning-border-color); 
+    box-shadow: 0 0 20px var(--warning-shadow-color); 
+}
+
+.server-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.server-name { font-size: 1.8em; font-weight: 800; color: var(--text-color); display: flex; align-items: center; }
+.server-name i { margin-right: 10px; font-size: 0.8em; }
+
+.status-badge { padding: 4px 12px; border-radius: 8px; font-size: 0.85em; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.status-online { background-color: #e7f5ed; color: #11b859; } 
+.status-offline { background-color: #fee9e9; color: var(--offline-color); }
+.status-error { background-color: #fff4e5; color: var(--error-color); }
+
+.content-grid { display: grid; grid-template-columns: 200px 1fr; gap: 20px; border-top: 1px solid var(--border-color); padding-top: 15px; margin-bottom: 15px; }
+
+.system-panel { display: flex; flex-direction: column; gap: 15px; }
+.system-stat h3 { font-size: 1.1em; font-weight: 600; margin: 0 0 8px 0; display: flex; align-items: center; color: var(--text-color); }
+.system-stat h3 i { margin-right: 8px; color: var(--primary-color); }
+
+/* ── Progress Bars ── */
+.progress-bar { width: 100%; background-color: var(--accent-color); border-radius: 8px; overflow: hidden; height: 20px; }
+.progress-bar-inner { 
+    height: 100%; 
+    text-align: right; 
+    line-height: 20px; 
+    color: #ffffff; 
+    font-weight: 800; 
+    font-size: 0.85em; 
+    padding-left: 5px; /* JS 공백 축소에 맞춰 패딩도 살짝 줄임 */
+    padding-right: 8px; 
+    white-space: nowrap; 
+    transition: width 0.6s ease-out; 
+    text-shadow: 0px 1px 3px rgba(0, 0, 0, 0.4); 
+}
+.cpu-bar, .ram-bar { background-color: var(--primary-color); }
+
+.stat-label { font-size: 0.85em; margin-bottom: 4px; color: var(--text-sub); display: flex; justify-content: space-between; font-weight: 500; }
+.cpu-temp-value { font-size: 2em; font-weight: bold; line-height: 1.2; }
+
+.temp-cool { color: var(--temp-color-cool); }
+.temp-warm { color: var(--temp-color-warm); }
+.temp-hot { color: var(--temp-color-hot); }
+
+.network-stat { display: flex; justify-content: space-between; font-size: 0.95em; font-weight: 600; }
+.network-stat .rx { color: var(--primary-color); }
+.network-stat .tx { color: var(--temp-color-hot); }
+
+.gpu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+.gpu-card { background-color: #f9fafb; padding: 10px; border-radius: 12px; border: 1px solid var(--border-color); }
+.gpu-header { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; color: var(--text-color); font-size: 0.9em; }
+.gpu-stat-bar { background-color: var(--primary-color); }
+.gpu-vram-bar { background-color: var(--secondary-color); }
+
+.details-divider { border-top: 1px dashed var(--border-color); margin-bottom: 15px; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.detail-column h4 {
+    margin: 0 0 12px 0;
+    font-size: 1em;
+    color: var(--text-sub);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-left: 3px solid var(--primary-color);
+    padding-left: 8px;
+    font-weight: 700;
+}
+
+.proc-item {
+    background-color: #f9fafb;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.proc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.proc-label { color: var(--primary-color); font-weight: 600; font-size: 0.9em; }
+.proc-name {
+    color: var(--text-color);
+    font-family: 'Consolas', 'Monaco', monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 1.05em;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.disk-list { display: flex; flex-direction: column; gap: 12px; }
+.disk-item { font-size: 1.05em; }
+.disk-header { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.disk-mount { color: var(--text-color); font-weight: bold; }
+.disk-usage-text { color: var(--text-sub); font-size: 0.95em; }
+
+.disk-bar-bg { width: 100%; height: 10px; background: var(--accent-color); border-radius: 5px; overflow: hidden; }
+.disk-bar-fill { height: 100%; border-radius: 5px; }
